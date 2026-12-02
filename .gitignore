@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Your documents, datasets and embeddings stay local
+data/
+*.npy
+*.npz
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.bin
+*.gguf
+*.safetensors
+checkpoints/
+
+# macOS
+.DS_Store
