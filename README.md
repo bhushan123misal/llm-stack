@@ -5,4 +5,19 @@ Building an LLM stack by hand on a Mac.
 ## Setup
 
 1. Install [Ollama](https://ollama.com) with `brew install ollama`, then start the server with `ollama serve`.
-2. Install the Python dependencies with `uv sync`.
+2. Download the model with `ollama pull llama3.2` (about 2GB).
+3. Install the Python dependencies with `uv sync`.
+
+## Stage 1: talk to a hosted model
+
+The scripts call the Ollama server over HTTP. They use `http://localhost:11434` and `llama3.2` unless you set `OLLAMA_URL` or `MODEL`.
+
+| Script | What it does | Endpoint |
+| --- | --- | --- |
+| `ask.py` | Asks one question and prints the answer and how fast the model read and wrote | `/api/generate` |
+
+```
+uv run stage1_hosting/ask.py "What is the capital of France?"
+```
+
+On an M5 Pro with `llama3.2`, it writes about 110 tokens per second.
