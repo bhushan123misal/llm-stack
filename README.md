@@ -16,10 +16,14 @@ The scripts call the Ollama server over HTTP. They use `http://localhost:11434` 
 | --- | --- | --- |
 | `ask.py` | Asks one question and prints the answer and how fast the model read and wrote | `/api/generate` |
 | `stream.py` | Same, but prints the answer token by token as it is generated | `/api/generate` |
+| `chat.py` | A conversation in the terminal. It resends the whole history each turn, because the server remembers nothing between requests | `/api/chat` |
 
 ```
 uv run stage1_hosting/ask.py "What is the capital of France?"
 uv run stage1_hosting/stream.py "Write a haiku about the sea."
+uv run stage1_hosting/chat.py
 ```
+
+In `chat.py`, the token count after each answer grows every turn. That's the history being resent.
 
 On an M5 Pro with `llama3.2`, it writes about 110 tokens per second.
